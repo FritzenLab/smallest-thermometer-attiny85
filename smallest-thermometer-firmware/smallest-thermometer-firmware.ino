@@ -10,7 +10,7 @@ const double beta = 3940.0;
 const double r0 = 10000.0;
 const double t0 = 273.0 + 25.0;
 const double rx = r0 * exp(-beta/t0);
- 
+const double tempOffset = 4.5;
 // Parâmetros do circuito
 double vcc = 5.0;
 const double R = 10000.0;
@@ -174,7 +174,7 @@ void loop() {
     double rt = (vcc*R)/v - R;
  
     double t = beta / log(rt/rx);
-    t= t - 273;
+    t= t - 273 - tempOffset;
     temperature = int(t);
     smoothntc = ntcAvg.update(temperature);
 
