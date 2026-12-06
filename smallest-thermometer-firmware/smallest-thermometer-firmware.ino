@@ -19,7 +19,6 @@ const double R = 10000.0;
 const int nAmostras = 5;
 
 int bitsresultados[6];
-int passagem= 0;
 
 // Variables used on this code
 unsigned long time1;
@@ -95,9 +94,7 @@ void loop() {
   time1 = micros();
   time2 = micros();
   if (enterFunction == true) {
-    previousTime = time1;
-    passagem++;
-    // Start your code below
+    previousTime = time1;    
     //-----------------------
 
     if(blinkingtens == true && blinkingunits == false){
@@ -178,25 +175,15 @@ void loop() {
     temperature = int(t);
     smoothntc = ntcAvg.update(temperature);
 
-    if(smoothntc < 10){
-      tens= 0;
-      unit= smoothntc;
-    }else if(smoothntc >= 10 && smoothntc < 20){
-       tens= 1;
-       unit= smoothntc - 10;
-    }else if(smoothntc >= 20 && smoothntc < 30){
-      tens= 2;
-      unit= smoothntc - 20;
-    }else if(smoothntc >= 30 && smoothntc < 40){
-      tens= 3;
-      unit= smoothntc - 30;
-    }else if(smoothntc >= 40 && smoothntc < 50){
-      tens= 4;
-      unit= smoothntc - 40;
-    }else{
-      tens= 0;
-      unit= 0;
+    int displayTemp = (int)smoothntc;
+
+    // Accept only temperatures between 0 and 49
+    if (displayTemp < 0 || displayTemp > 49) {
+      displayTemp = 0;
     }
+
+    tens = displayTemp / 10;
+    unit = displayTemp % 10;    
   }
 
 
